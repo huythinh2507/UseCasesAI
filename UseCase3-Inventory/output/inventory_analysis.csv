@@ -1,0 +1,51 @@
+date,sku_id,opening_stock,demand,closing_stock,stockout,sku_name,category,unit_cost,lead_time_days,supplier,min_order_qty,holding_cost_pct,ordering_cost,avg_monthly_demand,days_on_hand,stock_value,aging_bucket,reorder_point,order_qty,months_of_stock,stock_status,abc_class
+2025-12-31,SKU-001,360,164,196,0,Product 001,Spare Parts,475.6,21,Supplier D,200,0.24,161.46,193.25,30.4,93217.6,Normal (30-60 days),196,200,1.0,Reorder Now,B
+2025-12-31,SKU-002,303,232,529,0,Product 002,Finished Goods,232.33,45,Supplier D,50,0.15,292.48,257.75,61.6,122902.57,Slow-moving (60-90 days),500,228,2.1,Normal,B
+2025-12-31,SKU-003,797,388,1236,0,Product 003,Spare Parts,469.58,14,Supplier D,100,0.18,126.06,453.1666666666667,81.8,580400.88,Slow-moving (60-90 days),326,127,2.7,Normal,A
+2025-12-31,SKU-004,219,132,367,0,Product 004,Consumables,218.81,7,Supplier C,50,0.21,61.67,155.41666666666666,70.8,80303.27,Slow-moving (60-90 days),63,71,2.4,Normal,C
+2025-12-31,SKU-005,1172,416,756,0,Product 005,Spare Parts,186.35,60,Supplier B,500,0.18,178.56,525.2083333333334,43.2,140880.6,Normal (30-60 days),1346,500,1.4,Reorder Now,A
+2025-12-31,SKU-006,322,198,552,0,Product 006,Raw Material,27.99,21,Supplier C,200,0.22,53.32,235.625,70.3,15450.48,Slow-moving (60-90 days),235,221,2.3,Normal,C
+2025-12-31,SKU-007,489,505,960,1,Product 007,Raw Material,482.99,14,Supplier B,10,0.15,107.72,511.875,56.3,463670.4,Normal (30-60 days),371,135,1.9,Normal,A
+2025-12-31,SKU-008,982,488,494,0,Product 008,Spare Parts,222.88,30,Supplier A,50,0.29,114.69,542.5416666666666,27.3,110102.72,Fresh (<30 days),713,152,0.9,Reorder Now,A
+2025-12-31,SKU-009,1164,351,813,0,Product 009,Spare Parts,159.3,60,Supplier B,20,0.24,57.83,463.6666666666667,52.6,129510.9,Normal (30-60 days),1156,130,1.8,Reorder Now,B
+2025-12-31,SKU-010,202,163,412,0,Product 010,Packaging,388.69,14,Supplier B,500,0.29,231.82,208.75,59.2,160140.28,Normal (30-60 days),150,500,2.0,Normal,B
+2025-12-31,SKU-011,124,72,215,0,Product 011,Spare Parts,27.39,45,Supplier D,200,0.19,257.18,89.83333333333333,71.8,5888.85,Slow-moving (60-90 days),178,326,2.4,Normal,C
+2025-12-31,SKU-012,850,251,599,0,Product 012,Packaging,482.8,30,Supplier D,200,0.17,250.55,407.0833333333333,44.1,289197.2,Normal (30-60 days),554,200,1.5,Normal,A
+2025-12-31,SKU-013,571,302,1125,0,Product 013,Raw Material,12.74,7,Supplier D,10,0.18,51.38,486.5833333333333,69.4,14332.5,Slow-moving (60-90 days),195,512,2.3,Normal,C
+2025-12-31,SKU-014,414,279,701,0,Product 014,Finished Goods,103.43,21,Supplier C,10,0.24,281.58,321.5416666666667,65.4,72504.43,Slow-moving (60-90 days),310,296,2.2,Normal,C
+2025-12-31,SKU-015,327,192,608,0,Product 015,Packaging,62.36,7,Supplier D,100,0.2,65.89,262.4583333333333,69.5,37914.88,Slow-moving (60-90 days),113,182,2.3,Normal,C
+2025-12-31,SKU-016,416,237,693,0,Product 016,Consumables,366.16,60,Supplier C,50,0.22,79.9,284.75,73.0,253748.88,Slow-moving (60-90 days),722,82,2.4,Reorder Now,A
+2025-12-31,SKU-017,1228,451,777,0,Product 017,Finished Goods,381.59,14,Supplier C,500,0.22,180.68,497.625,46.8,296495.43,Normal (30-60 days),358,500,1.6,Normal,A
+2025-12-31,SKU-018,70,37,104,0,Product 018,Packaging,17.58,45,Supplier C,10,0.2,177.14,38.583333333333336,80.9,1828.32,Slow-moving (60-90 days),74,216,2.7,Normal,C
+2025-12-31,SKU-019,767,422,1188,0,Product 019,Consumables,128.4,45,Supplier C,50,0.18,285.71,467.3333333333333,76.3,152539.2,Slow-moving (60-90 days),933,372,2.5,Normal,B
+2025-12-31,SKU-020,457,301,742,0,Product 020,Finished Goods,348.92,30,Supplier B,20,0.27,208.35,329.25,67.6,258898.64,Slow-moving (60-90 days),427,132,2.3,Normal,A
+2025-12-31,SKU-021,567,389,1044,0,Product 021,Spare Parts,402.82,30,Supplier D,500,0.28,131.09,486.0,64.4,420544.08,Slow-moving (60-90 days),676,500,2.1,Normal,A
+2025-12-31,SKU-022,105,56,191,0,Product 022,Spare Parts,181.37,60,Supplier A,10,0.18,156.78,79.70833333333333,71.9,34641.67,Slow-moving (60-90 days),201,96,2.4,Reorder Now,C
+2025-12-31,SKU-023,429,146,283,0,Product 023,Spare Parts,179.52,21,Supplier C,500,0.23,154.35,169.66666666666666,50.0,50804.16,Normal (30-60 days),174,500,1.7,Normal,C
+2025-12-31,SKU-024,563,250,1018,0,Product 024,Consumables,347.76,14,Supplier D,50,0.2,179.7,383.5416666666667,79.6,354019.68,Slow-moving (60-90 days),276,154,2.7,Normal,A
+2025-12-31,SKU-025,591,431,971,0,Product 025,Raw Material,204.9,60,Supplier A,20,0.29,112.95,452.0416666666667,64.4,198957.9,Slow-moving (60-90 days),1125,144,2.1,Reorder Now,B
+2025-12-31,SKU-026,211,112,405,0,Product 026,Packaging,357.57,45,Supplier A,10,0.19,294.15,170.08333333333334,71.4,144815.85,Slow-moving (60-90 days),332,133,2.4,Normal,B
+2025-12-31,SKU-027,485,244,752,0,Product 027,Spare Parts,30.48,45,Supplier D,10,0.25,220.18,282.5416666666667,79.8,22920.96,Slow-moving (60-90 days),555,443,2.7,Normal,C
+2025-12-31,SKU-028,208,82,126,0,Product 028,Consumables,247.28,60,Supplier D,100,0.16,142.41,103.875,36.4,31157.28,Normal (30-60 days),259,100,1.2,Reorder Now,C
+2025-12-31,SKU-029,600,372,991,0,Product 029,Raw Material,365.47,45,Supplier D,20,0.25,183.94,432.625,68.7,362180.77,Slow-moving (60-90 days),846,145,2.3,Normal,A
+2025-12-31,SKU-030,208,77,131,0,Product 030,Raw Material,79.61,21,Supplier B,200,0.28,131.49,89.33333333333333,44.0,10428.91,Normal (30-60 days),92,200,1.5,Normal,C
+2025-12-31,SKU-031,171,98,267,0,Product 031,Spare Parts,13.21,21,Supplier C,50,0.2,74.04,107.83333333333331,74.3,3527.07,Slow-moving (60-90 days),106,269,2.5,Normal,C
+2025-12-31,SKU-032,448,176,272,0,Product 032,Raw Material,347.01,14,Supplier D,10,0.25,233.8,205.75,39.7,94386.72,Normal (30-60 days),145,115,1.3,Normal,B
+2025-12-31,SKU-033,412,234,678,0,Product 033,Packaging,462.72,60,Supplier B,50,0.18,93.74,278.125,73.1,313724.16,Slow-moving (60-90 days),711,87,2.4,Reorder Now,A
+2025-12-31,SKU-034,574,196,378,0,Product 034,Raw Material,260.73,7,Supplier B,10,0.16,274.3,289.2083333333333,39.2,98555.94,Normal (30-60 days),118,214,1.3,Normal,B
+2025-12-31,SKU-035,738,304,434,0,Product 035,Consumables,441.9,7,Supplier A,50,0.26,261.67,320.5416666666667,40.6,191784.6,Normal (30-60 days),136,132,1.4,Normal,A
+2025-12-31,SKU-036,443,252,743,0,Product 036,Spare Parts,444.11,7,Supplier D,100,0.16,90.41,303.875,73.4,329973.73,Slow-moving (60-90 days),119,100,2.4,Normal,A
+2025-12-31,SKU-037,150,85,260,0,Product 037,Spare Parts,292.44,60,Supplier A,50,0.3,120.98,107.625,72.5,76034.4,Slow-moving (60-90 days),266,60,2.4,Reorder Now,C
+2025-12-31,SKU-038,333,300,697,0,Product 038,Packaging,245.38,21,Supplier D,200,0.18,228.04,379.6666666666667,55.1,171029.86,Normal (30-60 days),372,217,1.8,Normal,B
+2025-12-31,SKU-039,523,476,1000,0,Product 039,Raw Material,249.48,30,Supplier D,50,0.25,192.08,534.125,56.2,249480.0,Normal (30-60 days),722,199,1.9,Normal,A
+2025-12-31,SKU-040,89,66,149,0,Product 040,Spare Parts,256.86,60,Supplier C,500,0.19,293.25,70.375,63.5,38272.14,Slow-moving (60-90 days),177,500,2.1,Reorder Now,C
+2025-12-31,SKU-041,333,156,177,0,Product 041,Consumables,245.94,21,Supplier C,20,0.2,211.28,155.54166666666666,34.1,43531.38,Normal (30-60 days),154,127,1.1,Normal,C
+2025-12-31,SKU-042,442,206,236,0,Product 042,Raw Material,101.65,45,Supplier D,50,0.24,242.14,253.91666666666663,27.9,23989.4,Fresh (<30 days),503,246,0.9,Reorder Now,C
+2025-12-31,SKU-043,75,42,123,0,Product 043,Raw Material,497.3,60,Supplier A,500,0.29,142.54,49.41666666666666,74.7,61167.9,Slow-moving (60-90 days),126,500,2.5,Reorder Now,C
+2025-12-31,SKU-044,639,267,372,0,Product 044,Raw Material,476.77,45,Supplier A,500,0.29,290.9,338.5,33.0,177358.44,Normal (30-60 days),654,500,1.1,Reorder Now,A
+2025-12-31,SKU-045,963,424,539,0,Product 045,Raw Material,42.3,45,Supplier A,10,0.2,92.37,446.9583333333333,36.2,22799.7,Normal (30-60 days),851,342,1.2,Reorder Now,C
+2025-12-31,SKU-046,369,163,206,0,Product 046,Raw Material,200.37,60,Supplier B,50,0.24,74.29,226.58333333333331,27.3,41276.22,Fresh (<30 days),566,92,0.9,Reorder Now,C
+2025-12-31,SKU-047,310,181,509,0,Product 047,Packaging,130.81,14,Supplier B,20,0.26,224.25,208.375,73.3,66582.29,Slow-moving (60-90 days),144,182,2.4,Normal,C
+2025-12-31,SKU-048,636,266,370,0,Product 048,Finished Goods,355.91,45,Supplier B,20,0.27,266.77,345.0,32.2,131686.7,Normal (30-60 days),682,152,1.1,Reorder Now,A
+2025-12-31,SKU-049,483,203,280,0,Product 049,Consumables,45.39,7,Supplier D,200,0.18,67.74,226.0,37.2,12709.2,Normal (30-60 days),90,212,1.2,Normal,C
+2025-12-31,SKU-050,745,313,432,0,Product 050,Spare Parts,443.88,30,Supplier B,20,0.22,218.01,338.5416666666667,38.3,191756.16,Normal (30-60 days),448,135,1.3,Reorder Now,A
