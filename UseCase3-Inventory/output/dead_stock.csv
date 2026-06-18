@@ -1,1 +1,1 @@
-sku_id,sku_name,category,closing_stock,unit_cost,stock_value,days_on_hand
+sku_id,sku_name,category,closing_stock,unit_cost,stock_value,days_on_hand,markdown_pct,markdown_price,recovery_value,carrying_cost_30d

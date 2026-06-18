@@ -1,0 +1,38 @@
+customer_id,invoice_id,promise_date,promised_pay_date,kept_promise,notes
+CUST-024,INV-0002,2025-12-22,2026-01-03,1,Customer committed to pay
+CUST-065,INV-0030,2025-12-07,2025-12-24,1,Customer committed to pay
+CUST-026,INV-0038,2025-12-05,2025-12-23,0,Broken promise — follow up required
+CUST-061,INV-0040,2025-12-05,2025-12-15,1,Customer committed to pay
+CUST-017,INV-0078,2025-12-27,2026-01-10,0,Broken promise — follow up required
+CUST-032,INV-0091,2025-12-04,2025-12-14,1,Customer committed to pay
+CUST-071,INV-0092,2025-12-11,2025-12-28,0,Broken promise — follow up required
+CUST-013,INV-0099,2025-12-05,2025-12-15,1,Customer committed to pay
+CUST-046,INV-0100,2025-12-22,2026-01-05,0,Broken promise — follow up required
+CUST-012,INV-0111,2025-12-20,2026-01-01,1,Customer committed to pay
+CUST-026,INV-0116,2025-12-09,2025-12-18,0,Broken promise — follow up required
+CUST-034,INV-0136,2025-12-07,2025-12-25,1,Customer committed to pay
+CUST-044,INV-0146,2025-12-12,2025-12-29,1,Customer committed to pay
+CUST-060,INV-0176,2025-12-08,2025-12-25,1,Customer committed to pay
+CUST-067,INV-0185,2025-12-26,2026-01-07,1,Customer committed to pay
+CUST-001,INV-0201,2025-12-27,2026-01-05,1,Customer committed to pay
+CUST-023,INV-0207,2025-12-11,2025-12-30,1,Customer committed to pay
+CUST-021,INV-0220,2025-12-08,2025-12-26,1,Customer committed to pay
+CUST-053,INV-0225,2025-12-08,2025-12-20,0,Broken promise — follow up required
+CUST-064,INV-0242,2025-12-11,2025-12-21,1,Customer committed to pay
+CUST-050,INV-0248,2025-12-24,2026-01-10,1,Customer committed to pay
+CUST-018,INV-0251,2025-12-25,2026-01-12,0,Broken promise — follow up required
+CUST-015,INV-0252,2025-12-15,2025-12-30,1,Customer committed to pay
+CUST-056,INV-0291,2025-12-17,2026-01-05,0,Broken promise — follow up required
+CUST-057,INV-0313,2025-12-15,2026-01-04,1,Customer committed to pay
+CUST-053,INV-0318,2025-12-12,2025-12-31,1,Customer committed to pay
+CUST-047,INV-0330,2025-12-03,2025-12-20,0,Broken promise — follow up required
+CUST-018,INV-0354,2025-12-04,2025-12-13,1,Customer committed to pay
+CUST-056,INV-0363,2025-12-23,2026-01-09,0,Broken promise — follow up required
+CUST-045,INV-0370,2025-12-25,2026-01-08,0,Broken promise — follow up required
+CUST-065,INV-0388,2025-12-03,2025-12-13,1,Customer committed to pay
+CUST-078,INV-0393,2025-12-18,2026-01-02,0,Broken promise — follow up required
+CUST-002,INV-0418,2025-12-21,2026-01-04,1,Customer committed to pay
+CUST-055,INV-0434,2025-12-18,2025-12-26,1,Customer committed to pay
+CUST-017,INV-0450,2025-12-05,2025-12-17,0,Broken promise — follow up required
+CUST-046,INV-0457,2025-12-09,2025-12-20,1,Customer committed to pay
+CUST-067,INV-0483,2025-12-10,2025-12-20,1,Customer committed to pay

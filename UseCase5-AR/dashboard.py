@@ -18,9 +18,11 @@ def load():
     aging      = pd.read_csv("output/aging_summary.csv")
     customers  = pd.read_csv("data/customers.csv")
     invoices   = pd.read_csv("data/invoices.csv", parse_dates=["issue_date","due_date","paid_date"])
-    return risk, collection, open_inv, aging, customers, invoices
+    feat_imp   = pd.read_csv("output/feature_importance.csv")
+    p2p        = pd.read_csv("output/promise_to_pay.csv")
+    return risk, collection, open_inv, aging, customers, invoices, feat_imp, p2p
 
-risk, collection, open_inv, aging, customers, invoices = load()
+risk, collection, open_inv, aging, customers, invoices, feat_imp, p2p = load()
 
 # ── Header ────────────────────────────────────────────────────────────────────
 st.title("🧾 AR Intelligence — Collections & Bad Debt")
@@ -45,7 +47,7 @@ col5.metric("Customers to Chase",   len(collection[collection["risk_tier"]=="Hig
 
 st.divider()
 
-tab1, tab2, tab3, tab4 = st.tabs(["AR Aging", "Risk Scoring", "Collection Priority", "Invoice Tracker"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["AR Aging", "Risk Scoring", "Collection Priority", "Invoice Tracker", "Promise to Pay"])
 
 # ── Tab 1: AR Aging ───────────────────────────────────────────────────────────
 with tab1:
@@ -127,10 +129,23 @@ with tab2:
     fig3.update_layout(coloraxis_showscale=False)
     st.plotly_chart(fig3, use_container_width=True)
 
+    st.subheader("Feature Importance — What Drives the Risk Score")
+    feat_imp_display = feat_imp.sort_values("importance", ascending=True).tail(10)
+    fig_fi = px.bar(feat_imp_display, x="pct", y="feature", orientation="h",
+                    color="pct", color_continuous_scale=["#22c55e","#f59e0b","#ef4444"],
+                    title="Top features driving bad debt probability (%)",
+                    labels={"pct": "Importance (%)", "feature": ""},
+                    text="pct")
+    fig_fi.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+    fig_fi.update_layout(coloraxis_showscale=False, xaxis_range=[0, feat_imp_display["pct"].max() * 1.2])
+    st.plotly_chart(fig_fi, use_container_width=True)
+    st.caption("These are the variables the Random Forest model weighted most heavily when predicting bad debt risk.")
+
     st.subheader("All Customer Risk Scores")
     display_risk = risk[["customer_id","industry","region","risk_score","risk_tier",
-                          "current_outstanding","avg_days_overdue","pct_paid_late"]].copy()
-    display_risk["pct_paid_late"] = (display_risk["pct_paid_late"] * 100).round(1).astype(str) + "%"
+                          "current_outstanding","avg_days_overdue","pct_paid_late","p2p_keep_rate"]].copy()
+    display_risk["pct_paid_late"]       = (display_risk["pct_paid_late"] * 100).round(1).astype(str) + "%"
+    display_risk["p2p_keep_rate"]       = (display_risk["p2p_keep_rate"] * 100).round(0).astype(str) + "%"
     display_risk["current_outstanding"] = display_risk["current_outstanding"].map("{:,.0f}".format)
     display_risk = display_risk.sort_values("risk_score", ascending=False)
     st.dataframe(display_risk, use_container_width=True, hide_index=True)
@@ -160,16 +175,30 @@ with tab3:
                       height=420, xaxis_tickformat=",.0f")
     st.plotly_chart(fig, use_container_width=True)
 
-    st.subheader("Action List")
+    st.subheader("Collector Workqueue — Suggested Actions")
     if not priority.empty:
         total_at_risk = priority[priority["risk_tier"]=="High"]["current_outstanding"].sum()
         st.error(f"⚠️ High-risk customers have {total_at_risk:,.0f} outstanding — prioritize immediate contact.")
 
     display_col = priority[["customer_name","industry","region","current_outstanding",
-                             "risk_score","risk_tier","priority_score","payment_terms"]].copy()
-    display_col["current_outstanding"] = display_col["current_outstanding"].map("{:,.0f}".format)
-    display_col["priority_score"]      = display_col["priority_score"].map("{:,.0f}".format)
+                             "risk_score","risk_tier","priority_score",
+                             "max_open_days_overdue","suggested_action","p2p_keep_rate"]].copy()
+    display_col["current_outstanding"]  = display_col["current_outstanding"].map("{:,.0f}".format)
+    display_col["priority_score"]       = display_col["priority_score"].map("{:,.0f}".format)
+    display_col["p2p_keep_rate"]        = (display_col["p2p_keep_rate"] * 100).round(0).astype(str) + "%" \
+                                          if display_col["p2p_keep_rate"].dtype != object else display_col["p2p_keep_rate"]
+    display_col["max_open_days_overdue"] = display_col["max_open_days_overdue"].astype(int)
     st.dataframe(display_col, use_container_width=True, hide_index=True)
+
+    st.subheader("Auto-Generated Collection Email")
+    st.caption("Select a customer to preview the auto-drafted collection email based on risk tier and days overdue.")
+    if not priority.empty:
+        cust_options = priority.merge(customers[["customer_id","customer_name"]], on="customer_id")["customer_name"].tolist()
+        selected_cust = st.selectbox("Select customer", cust_options, key="email_select")
+        cust_id_sel = customers[customers["customer_name"] == selected_cust]["customer_id"].values[0]
+        cust_row = priority[priority["customer_id"] == cust_id_sel]
+        if not cust_row.empty and "email_draft" in cust_row.columns:
+            st.code(cust_row.iloc[0]["email_draft"], language=None)
 
 # ── Tab 4: Invoice Tracker ────────────────────────────────────────────────────
 with tab4:
@@ -205,3 +234,51 @@ with tab4:
     st.dataframe(cust_inv[["invoice_id","issue_date","due_date","amount",
                              "amount_paid","amount_outstanding","days_overdue","status"]],
                  use_container_width=True, hide_index=True)
+
+# ── Tab 5: Promise to Pay ─────────────────────────────────────────────────────
+with tab5:
+    st.subheader("Promise-to-Pay Tracker")
+    st.caption("Log customer commitments and track follow-through. P2P keep rate feeds directly into the ML risk model.")
+
+    p2p_with_cust = p2p.merge(customers[["customer_id","customer_name","risk_profile"]], on="customer_id")
+
+    # Summary by customer
+    p2p_summary = p2p_with_cust.groupby(["customer_id","customer_name","risk_profile"]).agg(
+        total_promises=("kept_promise","count"),
+        kept=("kept_promise","sum"),
+    ).reset_index()
+    p2p_summary["keep_rate"]    = (p2p_summary["kept"] / p2p_summary["total_promises"] * 100).round(1)
+    p2p_summary["broken"]       = p2p_summary["total_promises"] - p2p_summary["kept"]
+
+    col_a, col_b = st.columns([1, 1])
+    with col_a:
+        profile_colors = {"Low": "#22c55e", "Medium": "#f59e0b", "High": "#ef4444"}
+        fig = px.box(p2p_summary, x="risk_profile", y="keep_rate",
+                     color="risk_profile", color_discrete_map=profile_colors,
+                     title="Promise keep rate by risk profile",
+                     labels={"keep_rate": "Keep Rate (%)", "risk_profile": "Risk Profile"})
+        fig.update_layout(showlegend=False)
+        st.plotly_chart(fig, use_container_width=True)
+
+    with col_b:
+        overall = p2p_with_cust.groupby("risk_profile")["kept_promise"].agg(["sum","count"]).reset_index()
+        overall.columns = ["risk_profile","kept","total"]
+        overall["broken"] = overall["total"] - overall["kept"]
+        fig2 = px.bar(overall, x="risk_profile", y=["kept","broken"],
+                      color_discrete_map={"kept":"#22c55e","broken":"#ef4444"},
+                      barmode="stack",
+                      title="Promises kept vs broken by risk profile",
+                      labels={"value":"# Promises","variable":"","risk_profile":""})
+        st.plotly_chart(fig2, use_container_width=True)
+
+    st.subheader("Customer P2P Scorecard")
+    display_p2p = p2p_summary.sort_values("keep_rate").copy()
+    display_p2p["keep_rate"] = display_p2p["keep_rate"].astype(str) + "%"
+    st.dataframe(display_p2p[["customer_name","risk_profile","total_promises","kept","broken","keep_rate"]],
+                 use_container_width=True, hide_index=True)
+
+    st.info(
+        "**Lesson from HighRadius:** Promise-to-pay follow-through rate is the single strongest "
+        "behavioral predictor of future bad debt — stronger than invoice age or credit limit. "
+        "A customer who breaks 3+ promises has a >80% chance of eventual default."
+    )

@@ -1,59 +1,407 @@
-customer_id,current_outstanding,risk_score,risk_tier,priority_score
-CUST-012,201766.46,95.0,High,191678.0
-CUST-015,162970.39,100.0,High,162970.0
-CUST-067,163066.79,98.0,High,159805.0
-CUST-056,162235.16,97.0,High,157368.0
-CUST-018,115790.15,97.0,High,112316.0
-CUST-050,112132.94,100.0,High,112133.0
-CUST-002,117284.03,90.0,High,105556.0
-CUST-032,109956.09,95.0,High,104458.0
-CUST-019,110021.34,92.0,High,101220.0
-CUST-047,100648.34000000001,100.0,High,100648.0
-CUST-055,109483.95000000001,88.0,High,96346.0
-CUST-075,104500.71,88.0,High,91961.0
-CUST-071,71173.94,99.0,High,70462.0
-CUST-026,72120.37,94.0,High,67793.0
-CUST-021,62499.53999999999,99.0,High,61875.0
-CUST-001,63254.44,97.0,High,61357.0
-CUST-078,62486.21,98.0,High,61236.0
-CUST-065,58994.06,99.0,High,58404.0
-CUST-064,59346.4,98.0,High,58159.0
-CUST-057,55118.03,100.0,High,55118.0
-CUST-053,62377.090000000004,84.0,High,52397.0
-CUST-020,51804.1,99.0,High,51286.0
-CUST-046,49831.630000000005,100.0,High,49832.0
-CUST-010,52491.8,94.0,High,49342.0
-CUST-048,50771.18,88.0,High,44679.0
-CUST-049,45158.07,95.0,High,42900.0
-CUST-013,37639.65,99.0,High,37263.0
-CUST-017,37381.47,99.0,High,37008.0
-CUST-060,56452.59,65.0,High,36694.0
-CUST-034,30843.57,99.0,High,30535.0
-CUST-023,32703.21,89.0,High,29106.0
-CUST-041,24797.31,98.0,High,24301.0
-CUST-003,138917.1,15.0,Low,20838.0
-CUST-024,20360.0,98.0,High,19953.0
-CUST-069,12907.49,91.0,High,11746.0
-CUST-079,62065.95,16.0,Low,9931.0
-CUST-022,54797.22,14.0,Low,7672.0
-CUST-073,68893.51,10.0,Low,6889.0
-CUST-074,37829.47,17.0,Low,6431.0
-CUST-059,71238.6,5.0,Low,3562.0
-CUST-011,67627.94,4.0,Low,2705.0
-CUST-035,33364.16,7.0,Low,2335.0
-CUST-062,53564.84,4.0,Low,2143.0
-CUST-080,62273.34,3.0,Low,1868.0
-CUST-038,27405.46,6.0,Low,1644.0
-CUST-037,19600.56,8.0,Low,1568.0
-CUST-045,1579.51,94.0,High,1485.0
-CUST-061,32429.09,4.0,Low,1297.0
-CUST-039,29073.019999999997,4.0,Low,1163.0
-CUST-051,52525.72,2.0,Low,1051.0
-CUST-058,16502.33,6.0,Low,990.0
-CUST-016,77689.11,1.0,Low,777.0
-CUST-005,63863.619999999995,1.0,Low,639.0
-CUST-009,51913.76,1.0,Low,519.0
-CUST-006,49900.33,1.0,Low,499.0
-CUST-004,23499.23,1.0,Low,235.0
-CUST-044,152140.41999999998,0.0,Low,0.0
-CUST-063,2230.96,0.0,Low,0.0
+customer_id,current_outstanding,risk_score,risk_tier,priority_score,max_open_days_overdue,suggested_action,email_draft,p2p_keep_rate
+CUST-012,201766.46,97.0,High,195713.0,585,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-012,
+
+Your outstanding balance of $201,766 is now 585 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-056,162235.16,98.0,High,158990.0,196,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-056,
+
+Your outstanding balance of $162,235 is now 196 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-067,163066.79,97.0,High,158175.0,338,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-067,
+
+Your outstanding balance of $163,067 is now 338 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-015,162970.39,97.0,High,158081.0,337,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-015,
+
+Your outstanding balance of $162,970 is now 337 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-018,115790.15,99.0,High,114632.0,589,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-018,
+
+Your outstanding balance of $115,790 is now 589 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.5
+CUST-050,112132.94,97.0,High,108769.0,374,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-050,
+
+Your outstanding balance of $112,133 is now 374 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-032,109956.09,96.0,High,105558.0,532,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-032,
+
+Your outstanding balance of $109,956 is now 532 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-002,117284.03,88.0,High,103210.0,265,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-002,
+
+Your outstanding balance of $117,284 is now 265 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-047,100648.34000000001,100.0,High,100648.0,563,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-047,
+
+Your outstanding balance of $100,648 is now 563 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-019,110021.34,91.0,High,100119.0,518,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-019,
+
+Your outstanding balance of $110,021 is now 518 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-055,109483.95000000001,91.0,High,99630.0,221,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-055,
+
+Your outstanding balance of $109,484 is now 221 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-075,104500.71,86.0,High,89871.0,89,Issue formal demand letter,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-075,
+
+Your outstanding balance of $104,501 is now 89 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-071,71173.94,97.0,High,69039.0,293,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-071,
+
+Your outstanding balance of $71,174 is now 293 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-026,72120.37,95.0,High,68514.0,370,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-026,
+
+Your outstanding balance of $72,120 is now 370 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-078,62486.21,99.0,High,61861.0,93,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-078,
+
+Your outstanding balance of $62,486 is now 93 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-021,62499.53999999999,98.0,High,61250.0,167,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-021,
+
+Your outstanding balance of $62,500 is now 167 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-001,63254.44,96.0,High,60724.0,641,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-001,
+
+Your outstanding balance of $63,254 is now 641 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-064,59346.4,100.0,High,59346.0,247,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-064,
+
+Your outstanding balance of $59,346 is now 247 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-065,58994.06,97.0,High,57224.0,351,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-065,
+
+Your outstanding balance of $58,994 is now 351 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-053,62377.090000000004,88.0,High,54892.0,55,Escalate to senior collector,"Subject: URGENT — Overdue Balance 55 Days
+
+Dear CUST-053,
+
+Despite our previous notices, $62,377 remains unpaid (55 days overdue). A senior account manager will contact you within 24 hours. Failure to respond may result in suspension of credit terms.
+
+Regards.",0.5
+CUST-057,55118.03,98.0,High,54016.0,235,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-057,
+
+Your outstanding balance of $55,118 is now 235 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-020,51804.1,98.0,High,50768.0,499,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-020,
+
+Your outstanding balance of $51,804 is now 499 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-010,52491.8,95.0,High,49867.0,307,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-010,
+
+Your outstanding balance of $52,492 is now 307 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-046,49831.630000000005,100.0,High,49832.0,419,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-046,
+
+Your outstanding balance of $49,832 is now 419 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.5
+CUST-048,50771.18,91.0,High,46202.0,243,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-048,
+
+Your outstanding balance of $50,771 is now 243 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-049,45158.07,91.0,High,41094.0,111,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-049,
+
+Your outstanding balance of $45,158 is now 111 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-060,56452.59,70.0,High,39517.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-060,
+
+This is a friendly reminder that your invoice of $56,453 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",1.0
+CUST-013,37639.65,100.0,High,37640.0,248,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-013,
+
+Your outstanding balance of $37,640 is now 248 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-017,37381.47,99.0,High,37008.0,529,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-017,
+
+Your outstanding balance of $37,381 is now 529 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-034,30843.57,100.0,High,30844.0,449,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-034,
+
+Your outstanding balance of $30,844 is now 449 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-023,32703.21,87.0,High,28452.0,62,Issue formal demand letter,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-023,
+
+Your outstanding balance of $32,703 is now 62 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-041,24797.31,100.0,High,24797.0,236,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-041,
+
+Your outstanding balance of $24,797 is now 236 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-024,20360.0,100.0,High,20360.0,245,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-024,
+
+Your outstanding balance of $20,360 is now 245 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",1.0
+CUST-003,138917.1,14.0,Low,19448.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-003,
+
+This is a friendly reminder that your invoice of $138,917 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-069,12907.49,98.0,High,12649.0,672,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-069,
+
+Your outstanding balance of $12,907 is now 672 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.75
+CUST-079,62065.95,18.0,Low,11172.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-079,
+
+This is a friendly reminder that your invoice of $62,066 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-044,152140.41999999998,7.0,Low,10650.0,35,Escalate to senior collector,"Subject: URGENT — Overdue Balance 35 Days
+
+Dear CUST-044,
+
+Despite our previous notices, $152,140 remains unpaid (35 days overdue). A senior account manager will contact you within 24 hours. Failure to respond may result in suspension of credit terms.
+
+Regards.",1.0
+CUST-073,68893.51,9.0,Low,6200.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-073,
+
+This is a friendly reminder that your invoice of $68,894 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-074,37829.47,12.0,Low,4540.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-074,
+
+This is a friendly reminder that your invoice of $37,829 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-011,67627.94,6.0,Low,4058.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-011,
+
+This is a friendly reminder that your invoice of $67,628 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-061,32429.09,9.0,Low,2919.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-061,
+
+This is a friendly reminder that your invoice of $32,429 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",1.0
+CUST-039,29073.019999999997,10.0,Low,2907.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-039,
+
+This is a friendly reminder that your invoice of $29,073 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-022,54797.22,5.0,Low,2740.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-022,
+
+This is a friendly reminder that your invoice of $54,797 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-080,62273.34,3.0,Low,1868.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-080,
+
+This is a friendly reminder that your invoice of $62,273 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-037,19600.56,8.0,Low,1568.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-037,
+
+This is a friendly reminder that your invoice of $19,601 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-045,1579.51,96.0,High,1516.0,431,Refer to collections agency / legal,"Subject: FINAL NOTICE — Legal Action Pending
+
+Dear CUST-045,
+
+Your outstanding balance of $1,580 is now 431 days overdue. This is your final notice before we refer your account to our collections department. Contact us within 48 hours to avoid further action.
+
+Regards.",0.0
+CUST-035,33364.16,4.0,Low,1335.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-035,
+
+This is a friendly reminder that your invoice of $33,364 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-058,16502.33,7.0,Low,1155.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-058,
+
+This is a friendly reminder that your invoice of $16,502 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-006,49900.33,2.0,Low,998.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-006,
+
+This is a friendly reminder that your invoice of $49,900 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-038,27405.46,3.0,Low,822.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-038,
+
+This is a friendly reminder that your invoice of $27,405 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-059,71238.6,1.0,Low,712.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-059,
+
+This is a friendly reminder that your invoice of $71,239 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-062,53564.84,1.0,Low,536.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-062,
+
+This is a friendly reminder that your invoice of $53,565 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-004,23499.23,2.0,Low,470.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-004,
+
+This is a friendly reminder that your invoice of $23,499 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-005,63863.619999999995,0.0,Low,0.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-005,
+
+This is a friendly reminder that your invoice of $63,864 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-016,77689.11,0.0,Low,0.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-016,
+
+This is a friendly reminder that your invoice of $77,689 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-009,51913.76,0.0,Low,0.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-009,
+
+This is a friendly reminder that your invoice of $51,914 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-051,52525.72,0.0,Low,0.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-051,
+
+This is a friendly reminder that your invoice of $52,526 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75
+CUST-063,2230.96,0.0,Low,0.0,0,Send payment reminder email,"Subject: Payment Reminder
+
+Dear CUST-063,
+
+This is a friendly reminder that your invoice of $2,231 is due soon. Please arrange payment at your earliest convenience.
+
+Thank you.",0.75

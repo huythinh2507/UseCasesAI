@@ -102,7 +102,34 @@ inv_df = pd.DataFrame(invoices)
 cust_df.to_csv("data/customers.csv", index=False)
 inv_df.to_csv("data/invoices.csv", index=False)
 
+# ── Promise-to-Pay log ────────────────────────────────────────────────────────
+# Collectors log customer commitments — did the customer actually follow through?
+# Low-risk customers keep ~90% of promises; high-risk keep ~35%
+promise_keep_rate = {"Low": 0.90, "Medium": 0.60, "High": 0.35}
+
+overdue_inv = inv_df[inv_df["status"].isin(["Overdue", "Defaulted"])].copy()
+overdue_inv = overdue_inv.merge(cust_df[["customer_id", "risk_profile"]], on="customer_id")
+
+p2p_records = []
+for _, row in overdue_inv.iterrows():
+    if np.random.rand() < 0.70:  # 70% of overdue invoices have a P2P logged
+        promise_date = TODAY - timedelta(days=int(np.random.uniform(5, 30)))
+        promised_by  = promise_date + timedelta(days=int(np.random.uniform(7, 21)))
+        kept         = np.random.rand() < promise_keep_rate[row["risk_profile"]]
+        p2p_records.append({
+            "customer_id":       row["customer_id"],
+            "invoice_id":        row["invoice_id"],
+            "promise_date":      promise_date.date(),
+            "promised_pay_date": promised_by.date(),
+            "kept_promise":      int(kept),
+            "notes":             "Customer committed to pay" if kept else "Broken promise — follow up required",
+        })
+
+p2p_df = pd.DataFrame(p2p_records)
+p2p_df.to_csv("data/promise_to_pay.csv", index=False)
+
 print(f"Generated {N_CUSTOMERS} customers and {N_INVOICES} invoices.")
+print(f"Generated {len(p2p_df)} promise-to-pay records.")
 print("\nInvoice status breakdown:")
 print(inv_df["status"].value_counts())
 print(f"\nTotal AR outstanding: {inv_df['amount_outstanding'].sum():,.0f}")

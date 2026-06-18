@@ -20,6 +20,7 @@ TODAY = pd.Timestamp("2026-01-01")
 # ── Load data ─────────────────────────────────────────────────────────────────
 cust_df = pd.read_csv("data/customers.csv")
 inv_df  = pd.read_csv("data/invoices.csv", parse_dates=["issue_date", "due_date", "paid_date"])
+p2p_df  = pd.read_csv("data/promise_to_pay.csv")
 
 # ── 1. AR Aging Buckets ───────────────────────────────────────────────────────
 open_inv = inv_df[inv_df["status"].isin(["Open", "Overdue", "Defaulted"])].copy()
@@ -67,6 +68,15 @@ outstanding = open_inv.groupby("customer_id")["amount_outstanding"].sum().reset_
 outstanding.columns = ["customer_id", "current_outstanding"]
 cust_features = cust_features.merge(outstanding, on="customer_id", how="left").fillna({"current_outstanding": 0})
 
+# ── Promise-to-pay follow-through rate as ML feature ──────────────────────────
+p2p_stats = p2p_df.groupby("customer_id").agg(
+    p2p_total=("kept_promise", "count"),
+    p2p_kept=("kept_promise", "sum"),
+).reset_index()
+p2p_stats["p2p_keep_rate"] = (p2p_stats["p2p_kept"] / p2p_stats["p2p_total"]).round(3)
+cust_features = cust_features.merge(p2p_stats[["customer_id", "p2p_keep_rate"]], on="customer_id", how="left")
+cust_features["p2p_keep_rate"] = cust_features["p2p_keep_rate"].fillna(0.75)  # default for no history
+
 # Label: bad debt = had any default
 cust_features["bad_debt_label"] = (cust_features["pct_defaulted"] > 0).astype(int)
 
@@ -78,7 +88,7 @@ cust_features["region_enc"]   = le_reg.fit_transform(cust_features["region"])
 
 features = ["total_invoices","avg_invoice_amount","pct_paid_late","avg_days_overdue",
             "max_days_overdue","payment_terms","years_as_client","credit_limit",
-            "industry_enc","region_enc"]
+            "industry_enc","region_enc","p2p_keep_rate"]
 
 X = cust_features[features]
 y = cust_features["bad_debt_label"]
@@ -106,11 +116,70 @@ cust_features["risk_tier"] = cust_features["bad_debt_prob"].apply(risk_tier)
 print("\n=== 3. Risk Tier Distribution ===")
 print(cust_features["risk_tier"].value_counts())
 
-# ── 4. Collection Priority List ───────────────────────────────────────────────
-# Priority score = outstanding amount × risk score
+# ── Feature importance ────────────────────────────────────────────────────────
+feat_imp = pd.DataFrame({
+    "feature":    features,
+    "importance": clf.feature_importances_
+}).sort_values("importance", ascending=False)
+feat_imp["pct"] = (feat_imp["importance"] * 100).round(1)
+print("\n=== 3a. Feature Importance (what drives the risk score) ===")
+print(feat_imp.to_string(index=False))
+
+# ── 4. Collection Priority List + Suggested Action ────────────────────────────
+# Priority score = outstanding amount × risk probability
 collection = cust_features[cust_features["current_outstanding"] > 0].copy()
 collection["priority_score"] = (collection["current_outstanding"] * collection["bad_debt_prob"]).round(0)
 collection = collection.sort_values("priority_score", ascending=False)
+
+# Merge max days overdue per customer from open invoices
+max_overdue = open_inv.groupby("customer_id")["days_overdue"].max().reset_index()
+max_overdue.columns = ["customer_id", "max_open_days_overdue"]
+collection = collection.merge(max_overdue, on="customer_id", how="left")
+collection["max_open_days_overdue"] = collection["max_open_days_overdue"].fillna(0)
+
+def suggested_action(row):
+    d = row["max_open_days_overdue"]
+    t = row["risk_tier"]
+    if d == 0:
+        return "Send payment reminder email"
+    elif d <= 30 and t == "Low":
+        return "Send first overdue notice"
+    elif d <= 30 and t in ("Medium", "High"):
+        return "Phone call + email — request payment plan"
+    elif d <= 60:
+        return "Escalate to senior collector"
+    elif d <= 90 and t == "High":
+        return "Issue formal demand letter"
+    else:
+        return "Refer to collections agency / legal"
+
+collection["suggested_action"] = collection.apply(suggested_action, axis=1)
+
+def email_draft(row):
+    name  = row.get("customer_id", "Customer")
+    days  = int(row["max_open_days_overdue"])
+    amt   = row["current_outstanding"]
+    tier  = row["risk_tier"]
+    if days == 0:
+        return (f"Subject: Payment Reminder\n\nDear {name},\n\n"
+                f"This is a friendly reminder that your invoice of ${amt:,.0f} is due soon. "
+                f"Please arrange payment at your earliest convenience.\n\nThank you.")
+    elif days <= 30:
+        return (f"Subject: Overdue Invoice — Action Required\n\nDear {name},\n\n"
+                f"Your account has an outstanding balance of ${amt:,.0f}, now {days} days overdue. "
+                f"Please make payment immediately or contact us to discuss a payment plan.\n\nRegards.")
+    elif days <= 60:
+        return (f"Subject: URGENT — Overdue Balance {days} Days\n\nDear {name},\n\n"
+                f"Despite our previous notices, ${amt:,.0f} remains unpaid ({days} days overdue). "
+                f"A senior account manager will contact you within 24 hours. "
+                f"Failure to respond may result in suspension of credit terms.\n\nRegards.")
+    else:
+        return (f"Subject: FINAL NOTICE — Legal Action Pending\n\nDear {name},\n\n"
+                f"Your outstanding balance of ${amt:,.0f} is now {days} days overdue. "
+                f"This is your final notice before we refer your account to our collections department. "
+                f"Contact us within 48 hours to avoid further action.\n\nRegards.")
+
+collection["email_draft"] = collection.apply(email_draft, axis=1)
 
 print(f"\n=== 4. Collection Priority List (top 10 of {len(collection)}) ===")
 print(collection[["customer_id","current_outstanding","risk_score","risk_tier","priority_score",
@@ -130,9 +199,12 @@ print(f"   DSO                : {dso:>14.1f} days")
 
 # ── Save outputs ──────────────────────────────────────────────────────────────
 cust_features.to_csv("output/customer_risk_scores.csv", index=False)
-collection[["customer_id","current_outstanding","risk_score","risk_tier","priority_score"]]\
+collection[["customer_id","current_outstanding","risk_score","risk_tier","priority_score",
+            "max_open_days_overdue","suggested_action","email_draft","p2p_keep_rate"]]\
     .to_csv("output/collection_priority.csv", index=False)
 open_inv.to_csv("output/open_invoices.csv", index=False)
 aging_summary.reset_index().to_csv("output/aging_summary.csv", index=False)
+feat_imp.to_csv("output/feature_importance.csv", index=False)
+p2p_df.to_csv("output/promise_to_pay.csv", index=False)
 
 print("\nOutputs saved to output/")

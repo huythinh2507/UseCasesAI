@@ -78,9 +78,26 @@ snapshot["days_on_hand"] = (
 ).round(1)
 snapshot["stock_value"] = (snapshot["closing_stock"] * snapshot["unit_cost"]).round(2)
 
+# Supplier reliability scorecard (on-time delivery % and fill rate %)
+# Better suppliers = lower safety stock needed
+supplier_reliability = pd.DataFrame([
+    {"supplier": "Supplier A", "on_time_pct": 0.96, "fill_rate_pct": 0.98, "quality_reject_pct": 0.01},
+    {"supplier": "Supplier B", "on_time_pct": 0.81, "fill_rate_pct": 0.88, "quality_reject_pct": 0.04},
+    {"supplier": "Supplier C", "on_time_pct": 0.72, "fill_rate_pct": 0.79, "quality_reject_pct": 0.08},
+    {"supplier": "Supplier D", "on_time_pct": 0.90, "fill_rate_pct": 0.93, "quality_reject_pct": 0.02},
+])
+supplier_reliability["reliability_score"] = (
+    supplier_reliability["on_time_pct"] * supplier_reliability["fill_rate_pct"]
+).round(3)
+# Safety stock multiplier: perfect supplier (1.0) = 1.0x, worst supplier = up to 1.5x
+supplier_reliability["safety_stock_multiplier"] = (
+    2.0 - supplier_reliability["reliability_score"]
+).round(3)
+
 sku_df.to_csv("data/sku_master.csv", index=False)
 sales_df.to_csv("data/sales_history.csv", index=False)
 snapshot.to_csv("data/inventory_snapshot.csv", index=False)
+supplier_reliability.to_csv("data/supplier_reliability.csv", index=False)
 
 print(f"Generated {N_SKUS} SKUs x {N_MONTHS} months = {len(sales_df)} records.")
 print(f"\nSample snapshot (top 5 by stock value):")

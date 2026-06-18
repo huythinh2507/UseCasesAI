@@ -1,0 +1,5 @@
+supplier,on_time_pct,fill_rate_pct,quality_reject_pct,reliability_score,safety_stock_multiplier
+Supplier A,0.96,0.98,0.01,0.941,1.059
+Supplier B,0.81,0.88,0.04,0.713,1.287
+Supplier C,0.72,0.79,0.08,0.569,1.431
+Supplier D,0.9,0.93,0.02,0.837,1.163
