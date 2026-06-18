@@ -1,0 +1,121 @@
+txn_date,description,category,amount_out
+2024-07-01,Payroll - Jul 2024,Payroll,175682.09
+2024-07-01,Rent - Jul 2024,Rent,41229.91
+2024-07-01,Utilities - Jul 2024,Utilities,6966.77
+2024-07-01,Supplier Payment - Jul 2024,Supplier Payment,57703.51
+2024-07-01,Tax - Jul 2024,Tax,19088.81
+2024-08-01,Payroll - Aug 2024,Payroll,166482.29
+2024-08-01,Rent - Aug 2024,Rent,40999.49
+2024-08-01,Utilities - Aug 2024,Utilities,7122.35
+2024-08-01,Supplier Payment - Aug 2024,Supplier Payment,65759.64
+2024-08-01,Tax - Aug 2024,Tax,26768.1
+2024-09-01,Payroll - Sep 2024,Payroll,176774.03
+2024-09-01,Rent - Sep 2024,Rent,40779.64
+2024-09-01,Utilities - Sep 2024,Utilities,7869.61
+2024-09-01,Supplier Payment - Sep 2024,Supplier Payment,73303.98
+2024-09-01,Tax - Sep 2024,Tax,22391.22
+2024-10-01,Payroll - Oct 2024,Payroll,199059.51
+2024-10-01,Rent - Oct 2024,Rent,40427.32
+2024-10-01,Utilities - Oct 2024,Utilities,7511.4
+2024-10-01,Supplier Payment - Oct 2024,Supplier Payment,55155.48
+2024-10-01,Tax - Oct 2024,Tax,25895.91
+2024-11-01,Payroll - Nov 2024,Payroll,183761.38
+2024-11-01,Rent - Nov 2024,Rent,42112.58
+2024-11-01,Utilities - Nov 2024,Utilities,7306.48
+2024-11-01,Supplier Payment - Nov 2024,Supplier Payment,67298.35
+2024-11-01,Tax - Nov 2024,Tax,32979.31
+2024-12-01,Payroll - Dec 2024,Payroll,193243.0
+2024-12-01,Rent - Dec 2024,Rent,42098.88
+2024-12-01,Utilities - Dec 2024,Utilities,6808.96
+2024-12-01,Supplier Payment - Dec 2024,Supplier Payment,49133.85
+2024-12-01,Tax - Dec 2024,Tax,28118.39
+2025-01-01,Payroll - Jan 2025,Payroll,204814.01
+2025-01-01,Rent - Jan 2025,Rent,43191.91
+2025-01-01,Utilities - Jan 2025,Utilities,7706.14
+2025-01-01,Supplier Payment - Jan 2025,Supplier Payment,76793.86
+2025-01-01,Tax - Jan 2025,Tax,24219.96
+2025-02-01,Payroll - Feb 2025,Payroll,204189.38
+2025-02-01,Rent - Feb 2025,Rent,43123.69
+2025-02-01,Utilities - Feb 2025,Utilities,8508.93
+2025-02-01,Supplier Payment - Feb 2025,Supplier Payment,55950.1
+2025-02-01,Tax - Feb 2025,Tax,27263.69
+2025-03-01,Payroll - Mar 2025,Payroll,206402.28
+2025-03-01,Rent - Mar 2025,Rent,45591.78
+2025-03-01,Utilities - Mar 2025,Utilities,7007.52
+2025-03-01,Supplier Payment - Mar 2025,Supplier Payment,43204.79
+2025-03-01,Tax - Mar 2025,Tax,27356.52
+2025-04-01,Payroll - Apr 2025,Payroll,227775.17
+2025-04-01,Rent - Apr 2025,Rent,43532.69
+2025-04-01,Utilities - Apr 2025,Utilities,11156.5
+2025-04-01,Supplier Payment - Apr 2025,Supplier Payment,68573.36
+2025-04-01,Tax - Apr 2025,Tax,23763.6
+2025-05-01,Payroll - May 2025,Payroll,202064.48
+2025-05-01,Rent - May 2025,Rent,46556.93
+2025-05-01,Utilities - May 2025,Utilities,6359.3
+2025-05-01,Supplier Payment - May 2025,Supplier Payment,64894.91
+2025-05-01,Tax - May 2025,Tax,28014.48
+2025-06-01,Payroll - Jun 2025,Payroll,236464.72
+2025-06-01,Rent - Jun 2025,Rent,46785.88
+2025-06-01,Utilities - Jun 2025,Utilities,9620.49
+2025-06-01,Supplier Payment - Jun 2025,Supplier Payment,76301.17
+2025-06-01,Tax - Jun 2025,Tax,27604.39
+2025-07-01,Payroll - Jul 2025,Payroll,224307.14
+2025-07-01,Rent - Jul 2025,Rent,47243.86
+2025-07-01,Utilities - Jul 2025,Utilities,8390.54
+2025-07-01,Supplier Payment - Jul 2025,Supplier Payment,89834.53
+2025-07-01,Tax - Jul 2025,Tax,36763.81
+2025-08-01,Payroll - Aug 2025,Payroll,209166.74
+2025-08-01,Rent - Aug 2025,Rent,48022.78
+2025-08-01,Utilities - Aug 2025,Utilities,11492.2
+2025-08-01,Supplier Payment - Aug 2025,Supplier Payment,59589.27
+2025-08-01,Tax - Aug 2025,Tax,31626.63
+2025-09-01,Payroll - Sep 2025,Payroll,233730.72
+2025-09-01,Rent - Sep 2025,Rent,48372.28
+2025-09-01,Utilities - Sep 2025,Utilities,10363.17
+2025-09-01,Supplier Payment - Sep 2025,Supplier Payment,84172.69
+2025-09-01,Tax - Sep 2025,Tax,31002.64
+2025-10-01,Payroll - Oct 2025,Payroll,206168.92
+2025-10-01,Rent - Oct 2025,Rent,48468.03
+2025-10-01,Utilities - Oct 2025,Utilities,8253.75
+2025-10-01,Supplier Payment - Oct 2025,Supplier Payment,88576.56
+2025-10-01,Tax - Oct 2025,Tax,33567.98
+2025-11-01,Payroll - Nov 2025,Payroll,198770.08
+2025-11-01,Rent - Nov 2025,Rent,47678.66
+2025-11-01,Utilities - Nov 2025,Utilities,10970.05
+2025-11-01,Supplier Payment - Nov 2025,Supplier Payment,36508.07
+2025-11-01,Tax - Nov 2025,Tax,29247.41
+2025-12-01,Payroll - Dec 2025,Payroll,218489.56
+2025-12-01,Rent - Dec 2025,Rent,50168.17
+2025-12-01,Utilities - Dec 2025,Utilities,10926.02
+2025-12-01,Supplier Payment - Dec 2025,Supplier Payment,66762.86
+2025-12-01,Tax - Dec 2025,Tax,32779.7
+2026-01-01,Payroll - Jan 2026,Payroll,222783.93
+2026-01-01,Rent - Jan 2026,Rent,51029.11
+2026-01-01,Utilities - Jan 2026,Utilities,9805.19
+2026-01-01,Supplier Payment - Jan 2026,Supplier Payment,99330.76
+2026-01-01,Tax - Jan 2026,Tax,30156.17
+2026-02-01,Payroll - Feb 2026,Payroll,250912.39
+2026-02-01,Rent - Feb 2026,Rent,50801.39
+2026-02-01,Utilities - Feb 2026,Utilities,10146.11
+2026-02-01,Supplier Payment - Feb 2026,Supplier Payment,80312.5
+2026-02-01,Tax - Feb 2026,Tax,32465.49
+2026-03-01,Payroll - Mar 2026,Payroll,235631.79
+2026-03-01,Rent - Mar 2026,Rent,52731.89
+2026-03-01,Utilities - Mar 2026,Utilities,13015.42
+2026-03-01,Supplier Payment - Mar 2026,Supplier Payment,106148.78
+2026-03-01,Tax - Mar 2026,Tax,30545.45
+2026-04-01,Payroll - Apr 2026,Payroll,262086.44
+2026-04-01,Rent - Apr 2026,Rent,53481.35
+2026-04-01,Utilities - Apr 2026,Utilities,9363.96
+2026-04-01,Supplier Payment - Apr 2026,Supplier Payment,50047.36
+2026-04-01,Tax - Apr 2026,Tax,29071.58
+2026-05-01,Payroll - May 2026,Payroll,229491.21
+2026-05-01,Rent - May 2026,Rent,52738.8
+2026-05-01,Utilities - May 2026,Utilities,10020.34
+2026-05-01,Supplier Payment - May 2026,Supplier Payment,72147.7
+2026-05-01,Tax - May 2026,Tax,35984.31
+2026-06-01,Payroll - Jun 2026,Payroll,260601.05
+2026-06-01,Rent - Jun 2026,Rent,53919.71
+2026-06-01,Utilities - Jun 2026,Utilities,12167.95
+2026-06-01,Supplier Payment - Jun 2026,Supplier Payment,67866.36
+2026-06-01,Tax - Jun 2026,Tax,38182.22

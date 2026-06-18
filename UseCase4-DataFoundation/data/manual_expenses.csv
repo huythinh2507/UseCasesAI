@@ -1,0 +1,121 @@
+Month,Expense Type,Amount (USD),Entered By
+2024-07,Marketing,16785.3,finance_an
+2024-07,Admin,16773.18,finance_binh
+2024-07,Travel,15938.86,finance_binh
+2024-07,Insurance,14315.56,finance_an
+2024-07,Software Licenses,19062.57,finance_an
+2024-08,Marketing,15027.37,finance_binh
+2024-08,Admin,9717.59,finance_an
+2024-08,Travel,23247.84,finance_binh
+2024-08,Insurance,17924.75,finance_binh
+2024-08,Software Licenses,15090.08,finance_binh
+2024-09,Marketing,27185.25,finance_binh
+2024-09,Admin,24057.36,finance_an
+2024-09,Travel,19251.14,finance_binh
+2024-09,Insurance,14558.09,finance_an
+2024-09,Software Licenses,23662.41,finance_binh
+2024-10,Marketing,11127.08,finance_an
+2024-10,Admin,16134.85,finance_binh
+2024-10,Travel,15279.3,finance_an
+2024-10,Insurance,15085.48,finance_binh
+2024-10,Software Licenses,17579.83,finance_an
+2024-11,Marketing,15883.79,finance_binh
+2024-11,Admin,8477.97,finance_binh
+2024-11,Travel,20094.79,finance_an
+2024-11,Insurance,12389.28,finance_binh
+2024-11,Software Licenses,9142.66,finance_binh
+2024-12,Marketing,23144.36,finance_binh
+2024-12,Admin,13682.98,finance_binh
+2024-12,Travel,10472.96,finance_binh
+2024-12,Insurance,10371.1,finance_binh
+2024-12,Software Licenses,12709.17,finance_binh
+2025-01,Marketing,21307.18,finance_an
+2025-01,Admin,15523.3,finance_binh
+2025-01,Travel,12644.34,finance_an
+2025-01,Insurance,12462.34,finance_binh
+2025-01,Software Licenses,14874.41,finance_binh
+2025-02,Marketing,24072.7,finance_binh
+2025-02,Admin,13345.48,finance_an
+2025-02,Travel,14834.26,finance_binh
+2025-02,Insurance,9860.5,finance_an
+2025-02,Software Licenses,8506.84,finance_binh
+2025-03,Marketing,10884.98,finance_an
+2025-03,Admin,9461.35,finance_an
+2025-03,Travel,17641.13,finance_binh
+2025-03,Insurance,21470.66,finance_binh
+2025-03,Software Licenses,16740.82,finance_binh
+2025-04,Marketing,9951.75,finance_binh
+2025-04,Admin,12427.0,finance_an
+2025-04,Travel,20747.63,finance_binh
+2025-04,Insurance,21540.37,finance_binh
+2025-04,Software Licenses,10574.98,finance_an
+2025-05,Marketing,10555.72,finance_an
+2025-05,Admin,14176.28,finance_binh
+2025-05,Travel,11632.48,finance_an
+2025-05,Insurance,19689.61,finance_binh
+2025-05,Software Licenses,16809.52,finance_binh
+2025-06,Marketing,14793.52,finance_an
+2025-06,Admin,21137.29,finance_binh
+2025-06,Travel,12343.72,finance_an
+2025-06,Insurance,10989.17,finance_binh
+2025-06,Software Licenses,16407.46,finance_an
+2025-07,Marketing,15148.78,finance_an
+2025-07,Admin,10978.48,finance_an
+2025-07,Travel,11272.07,finance_binh
+2025-07,Insurance,21517.32,finance_an
+2025-07,Software Licenses,21482.04,finance_binh
+2025-08,Marketing,24858.58,finance_binh
+2025-08,Admin,20352.64,finance_binh
+2025-08,Travel,12616.97,finance_binh
+2025-08,Insurance,9791.72,finance_binh
+2025-08,Software Licenses,13571.42,finance_binh
+2025-09,Marketing,12139.54,finance_an
+2025-09,Admin,10956.77,finance_binh
+2025-09,Travel,13658.95,finance_an
+2025-09,Insurance,22705.15,finance_an
+2025-09,Software Licenses,5440.13,finance_an
+2025-10,Marketing,22311.98,finance_an
+2025-10,Admin,21929.25,finance_an
+2025-10,Travel,24005.07,finance_binh
+2025-10,Insurance,20877.18,finance_an
+2025-10,Software Licenses,6652.18,finance_an
+2025-11,Marketing,14869.0,finance_binh
+2025-11,Admin,3747.1,finance_an
+2025-11,Travel,15548.99,finance_binh
+2025-11,Insurance,13849.08,finance_binh
+2025-11,Software Licenses,17109.19,finance_an
+2025-12,Marketing,22362.25,finance_binh
+2025-12,Admin,12254.49,finance_binh
+2025-12,Travel,16512.22,finance_an
+2025-12,Insurance,12693.63,finance_an
+2025-12,Software Licenses,10761.44,finance_binh
+2026-01,Marketing,10798.65,finance_binh
+2026-01,Admin,8710.8,finance_an
+2026-01,Travel,11048.38,finance_an
+2026-01,Insurance,12310.38,finance_an
+2026-01,Software Licenses,21849.17,finance_binh
+2026-02,Marketing,13329.27,finance_binh
+2026-02,Admin,11689.12,finance_binh
+2026-02,Travel,16756.59,finance_an
+2026-02,Insurance,13733.15,finance_binh
+2026-02,Software Licenses,14062.52,finance_an
+2026-03,Marketing,16803.83,finance_an
+2026-03,Admin,21963.28,finance_an
+2026-03,Travel,11357.54,finance_an
+2026-03,Insurance,11124.34,finance_binh
+2026-03,Software Licenses,8225.55,finance_an
+2026-04,Marketing,18700.97,finance_binh
+2026-04,Admin,8426.47,finance_binh
+2026-04,Travel,10356.37,finance_an
+2026-04,Insurance,7085.97,finance_binh
+2026-04,Software Licenses,12923.81,finance_an
+2026-05,Marketing,23545.5,finance_an
+2026-05,Admin,22543.43,finance_an
+2026-05,Travel,14317.11,finance_an
+2026-05,Insurance,18790.67,finance_binh
+2026-05,Software Licenses,20360.41,finance_binh
+2026-06,Marketing,18067.76,finance_an
+2026-06,Admin,12758.34,finance_binh
+2026-06,Travel,19788.93,finance_an
+2026-06,Insurance,22720.87,finance_binh
+2026-06,Software Licenses,11267.93,finance_binh
